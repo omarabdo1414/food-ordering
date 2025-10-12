@@ -5,15 +5,19 @@ import { Routes, Pages } from '../../constants/enums';
 import { Button, buttonVariants } from '../ui/button';
 import { Menu, XIcon } from 'lucide-react';
 import { useState } from 'react';
+import { useParams } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 
-function Navbar() {
+function Navbar({translation}: {translation: {[key:string]: string}}) {
     const [openMenu, setOpenMenu] = useState(false);
+    const {locale} = useParams();
+    const pathname = usePathname();
 
     const links = [
-        {id: crypto.randomUUID(), href: Routes.MENU, title: 'Menu'},
-        {id: crypto.randomUUID(), href: Routes.ABOUT, title: 'About'},
-        {id: crypto.randomUUID(), href: Routes.CONTACT, title: 'Contact'},
-        {id: crypto.randomUUID(), href: `${Routes.AUTH}/${Pages.LOGIN}`, title: 'Login'},
+        {id: crypto.randomUUID(), href: Routes.MENU, title: translation.menu},
+        {id: crypto.randomUUID(), href: Routes.ABOUT, title: translation.about},
+        {id: crypto.randomUUID(), href: Routes.CONTACT, title: translation.contact},
+        {id: crypto.randomUUID(), href: `${Routes.AUTH}/${Pages.LOGIN}`, title: translation.login},
     ]
 
     return (
@@ -42,10 +46,10 @@ function Navbar() {
                     return (
                         <li key={link.id}>
                             <Link 
-                                href={`${link.href}`} 
+                                href={`/${locale}/${link.href}`} 
                                 className={`${link.href === `${Routes.AUTH}/${Pages.LOGIN}` ? 
                                 `${buttonVariants({size:"lg"})} !px-8 !rounded-full`: 
-                                'text-accent hover:text-primary duration-200 transition-colors'} font-semibold`}>
+                                'text-accent hover:text-primary duration-200 transition-colors'} font-semibold ${pathname.includes(link.href) ? 'text-primary' : ''}`}>
                                 {link.title}
                             </Link>
                         </li>

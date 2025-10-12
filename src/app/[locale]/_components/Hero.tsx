@@ -5,17 +5,21 @@ import { buttonVariants } from "@/components/ui/button"
 import Link from "@/components/link"
 import { Routes } from "@/constants/enums"
 import { ArrowRightCircle } from "lucide-react"
+import { getCurrentLocal } from "@/lib/getCurrentLocal"
+import getTrans from "@/lib/translation"
 
-function Hero() {
+async function Hero() {
+    const locale = await getCurrentLocal();
+
+    const {home} = await getTrans(locale);
+    const {hero} = home;
     return (
         <section className="section-gap">
             <div className="container grid grid-cols-1 md:grid-cols-2">
                 <div className="md:py-12">
-                <h1 className="text-4xl font-semibold">Slice into Happiness</h1>
+                <h1 className="text-4xl font-semibold">{hero.title}</h1>
                 <p className="text-accent my-4">
-                    Craving pizza? We&apos;ve got you covered with fresh ingredients, endless 
-                    toppings, and fast delivery. Your perfect slice is just a click 
-                    away!
+                    {hero.description}
                 </p>
                 <div className="flex flex-wrap gap-4">
                     <Link href={`${Routes.MENU}`}
@@ -23,7 +27,7 @@ function Hero() {
                         size: "lg",
                     })} space-x-2 !px-4 !rounded-full uppercase`}
                     >
-                        Order Now
+                        {hero.orderNow}
                         <ArrowRightCircle 
                             className={`!w-5 !h-5`}
                         />
@@ -31,7 +35,7 @@ function Hero() {
                     <Link href={`${Routes.MENU}`}
                     className= "flex gap-2 items-center text-black hover:text-primary duration-200 transition-colors font-semibold"
                     >
-                        Learn More
+                        {hero.learnMore}
                         <ArrowRightCircle 
                             className={`!w-5 !h-5`}
                         />

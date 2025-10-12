@@ -2,17 +2,22 @@ import React from 'react'
 import { Routes } from '@/constants/enums';
 import { Button } from '../ui/button';
 
-function Contact() {
+import { getCurrentLocal } from "@/lib/getCurrentLocal"
+import getTrans from "@/lib/translation"
+
+async function Contact() {
+    const locale = await getCurrentLocal();
+    const {home} = await getTrans(locale);
+    const {contact} = home;
   return (
     <section className='section-gap min-h-screen flex items-center justify-center bg-green-200 p-6' id={Routes.CONTACT}>
       <div className="container max-w-5xl w-full grid md:grid-cols-2 gap-8">
         
         {/* Left Section */}
         <div className="bg-green-200 p-8 flex flex-col justify-center">
-          <h2 className="text-3xl font-bold text-gray-800 mb-4">Contact Us</h2>
+          <h2 className="text-3xl font-bold text-gray-800 mb-4">{contact.contactUs}</h2>
           <p className="text-gray-700 mb-6">
-            Not sure what you need? The team at Square Events will be happy to listen
-            to you and suggest event ideas you hadn’t considered.
+            {contact.description}
           </p>
 
           <div className="flex items-center mb-4">
@@ -32,7 +37,7 @@ function Contact() {
         {/* Right Section (Form) */}
         <div className="p-8 bg-white rounded-2xl shadow-lg overflow-hidden">
           <h2 className="text-2xl font-semibold text-gray-800 mb-6">
-            We’d love to hear from you! <br /> Let’s get in touch
+            {contact.title} <br /> {contact.subtitle}
           </h2>
 
           <form className="space-y-4">
@@ -82,7 +87,7 @@ function Contact() {
               type="submit"
               className="w-full bg-orange-500 text-white py-3 rounded-lg font-semibold hover:bg-orange-600 transition"
             >
-              Send Message
+              {contact.send}
             </Button>
           </form>
         </div>
